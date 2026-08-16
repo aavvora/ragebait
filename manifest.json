@@ -1,0 +1,10 @@
+{
+  "name": "RageBait Game",
+  "short_name": "RageBaitGame",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#00f0ff",
+  "description": "Hyper-casual 35-level web survival game with 60-second timer challenges.",
+  "icons": []
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RageBait Game | Play Free 35-Level Survival Arcade Game</title>
+  <meta name="description" content="Play RageBait Game! Free online hyper-casual 35-level survival arcade game with 60-second timer challenges, power-ups, high scores, and zero login required.">
+  <meta name="keywords" content="RageBait Game, Ragebait Arcade, Meme Arcade Game, Free Web Game, Casual Arcade, Brainrot Survival, Rage Game">
+  <link rel="canonical" href="https://ragebaitgame.com/">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:title" content="RageBait Game - 35 Level Arcade Survival Game">
+  <meta property="og:description" content="Can you survive all 35 levels? Fast-paced 60-second survival dash game with instant browser play!">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d0d12">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RageBait Game",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "RageBait Game is a fast-paced hyper-casual 35-level web game featuring 60-second survival timer challenges."
+  }
+  </script>
+</head>
+<body>
+  <!-- Ambient Neon Background -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Navbar Header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-gamepad"></i> RAGEBAIT<span>GAME</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><i class="fas fa-trophy" style="color: var(--neon-yellow);"></i> <span id="navHighScore">0</span></div>
+        <div class="stat-pill"><i class="fas fa-coins" style="color: var(--neon-cyan);"></i> <span id="navCoins">0</span></div>
+        <button id="levelSelectBtn" class="btn btn-secondary btn-sm"><i class="fas fa-th-large"></i> Levels (1-35)</button>
+        <button id="soundToggleBtn" class="btn btn-secondary btn-sm"><i class="fas fa-volume-up"></i></button>
+      </div>
+    </header>
+
+    <!-- Top AdSense Banner Placeholder -->
+    <div class="adsense-slot">
+      <div class="adsense-tag">Advertisement</div>
+      <div style="font-size: 0.85rem; color: var(--text-dim);">Header Leaderboard Ad Container (Google AdSense Code Here)</div>
+    </div>
+
+    <!-- Main Game Canvas Arena -->
+    <div class="game-wrapper" style="text-align: center;">
+      <!-- HUD Overlay -->
+      <div class="hud-overlay">
+        <div class="hud-item" id="hudLevel">LEVEL 1</div>
+        <div class="hud-item"><i class="fas fa-clock" style="color: var(--neon-cyan);"></i> <span id="hudTimer">60s</span></div>
+        <div class="hud-item"><i class="fas fa-star" style="color: var(--neon-yellow);"></i> <span id="hudScore">0</span></div>
+        <div class="hud-item"><i class="fas fa-coins" style="color: var(--neon-green);"></i> <span id="hudCoins">0</span></div>
+      </div>
+
+      <!-- Level 60s Progress Bar -->
+      <div class="timer-bar-container">
+        <div id="timerBar" class="timer-bar-fill"></div>
+      </div>
+
+      <!-- HTML5 Game Canvas -->
+      <canvas id="gameCanvas" style="cursor: pointer; margin: 0 auto;"></canvas>
+    </div>
+
+    <!-- Main Start Control Button -->
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+      <button id="startGameBtn" class="btn btn-pink" style="padding: 1.25rem 3rem; font-size: 1.25rem;"><i class="fas fa-play"></i> START GAME NOW (LEVEL 1)</button>
+      <button id="quickLevelBtn" class="btn btn-primary" style="padding: 1.25rem 2rem;"><i class="fas fa-th"></i> SELECT LEVEL (1-35)</button>
+    </div>
+
+    <!-- Mobile Virtual Touch Controls -->
+    <div class="mobile-controls" style="margin-top: 1.5rem;">
+      <div class="dpad" style="margin: 0 auto;">
+        <div></div>
+        <button class="dpad-btn" id="btnUp"><i class="fas fa-arrow-up"></i></button>
+        <div></div>
+        <button class="dpad-btn" id="btnLeft"><i class="fas fa-arrow-left"></i></button>
+        <div></div>
+        <button class="dpad-btn" id="btnRight"><i class="fas fa-arrow-right"></i></button>
+        <div></div>
+        <button class="dpad-btn" id="btnDown"><i class="fas fa-arrow-down"></i></button>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- Below-Game AdSense Banner -->
+    <div class="adsense-slot">
+      <div class="adsense-tag">Advertisement</div>
+      <div style="font-size: 0.85rem; color: var(--text-dim);">In-Content Game Frame Ad Container (Google AdSense Code Here)</div>
+    </div>
+
+    <!-- Game Guides & SEO Content -->
+    <div class="header" style="flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: 2.5rem;">
+      <h2 style="font-family: var(--font-retro); font-size: 1.1rem; color: var(--neon-cyan);"><i class="fas fa-info-circle"></i> How to Play RageBait Game</h2>
+      <p style="color: var(--text-dim); font-size: 0.95rem;">
+        Control your player circle and survive <strong>60 seconds</strong> on each of <strong>35 hand-tuned levels</strong>! Each level has its own name, difficulty tier, and obstacle mix — dodge falling meteors, homing skulls, fast lasers, and diamond-shaped swarm shards, then cash in on rare golden bait coins for bonus points. Every 5th level is a dense <strong>CHECKPOINT</strong> wave, and level 35 is the FINAL BOSS gauntlet.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; margin-top: 1rem;" class="grid-3-col">
+        <div style="background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <i class="fas fa-keyboard" style="color: var(--neon-pink); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+          <h4 style="color: #fff;">Controls</h4>
+          <p style="font-size: 0.85rem; color: var(--text-dim);">Use WASD or Arrow Keys to move. Drag or use the touch pad on mobile screens.</p>
+        </div>
+
+        <div style="background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <i class="fas fa-shield-alt" style="color: var(--neon-green); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+          <h4 style="color: #fff;">Invincibility & Revives</h4>
+          <p style="font-size: 0.85rem; color: var(--text-dim);">Died close to 60 seconds? Watch a quick 5-second Revive Ad to return with full invincibility shield!</p>
+        </div>
+
+        <div style="background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <i class="fas fa-trophy" style="color: var(--neon-yellow); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+          <h4 style="color: #fff;">35 Levels</h4>
+          <p style="font-size: 0.85rem; color: var(--text-dim);">Unlock all 35 levels! High scores save automatically in local storage.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL 1: Level Select Modal (35 Levels) -->
+  <div id="levelSelectModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-title"><i class="fas fa-th"></i> Select Level (1 - 35)</div>
+      <div id="levelGridContainer" class="level-grid"></div>
+      <button id="closeLevelModalBtn" class="btn btn-secondary" style="width: 100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Rewarded Revive Ad Modal (5s Video Countdown) -->
+  <div id="rewardedAdModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-title" style="color: var(--neon-pink);"><i class="fas fa-heartbeat"></i> YOU DIED!</div>
+      <p style="color: var(--text-dim);">Watch a quick 5-second Ad to <strong>REVIVE WITH INVINCIBILITY SHIELD</strong> and keep your score!</p>
+
+      <!-- Simulated Ad Box -->
+      <div class="ad-video-mock">
+        <div class="adsense-tag">Rewarded Video Advertisement</div>
+        <i class="fas fa-play-circle" style="font-size: 3rem; color: var(--neon-yellow); margin-top: 0.5rem;"></i>
+        <div id="adCountdownText" class="ad-timer-countdown">5</div>
+        <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem;">(Google AdSense Rewarded Ad Unit)</div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button id="adSkipBtn" class="btn btn-secondary" style="flex: 1;">Give Up / Restart</button>
+        <button id="adReviveBtn" class="btn btn-pink" style="flex: 1;" disabled>Watching Ad (5s)...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Interstitial Ad Modal (Triggers every 3 games) -->
+  <div id="interstitialAdModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-title" style="color: var(--neon-cyan);"><i class="fas fa-ad"></i> SPONSORED BREAK</div>
+      
+      <div class="ad-video-mock" style="height: 250px;">
+        <div class="adsense-tag">Interstitial Banner Advertisement</div>
+        <p style="color: var(--text-dim); margin-top: 1rem;">Google AdSense Interstitial Ad Placeholder</p>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span id="interstitialTimer" style="font-size: 0.9rem; color: var(--text-dim);">Close in 3s</span>
+        <button id="interstitialCloseBtn" class="btn btn-primary" style="display: none;"><i class="fas fa-arrow-right"></i> Continue to Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Level Victory Modal -->
+  <div id="victoryModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-title" style="color: var(--neon-green);"><i class="fas fa-trophy"></i> LEVEL PASSED!</div>
+      <p id="victoryScoreText" style="color: #fff; font-size: 1.1rem; margin: 1rem 0;"></p>
+      
+      <button id="nextLevelBtn" class="btn btn-primary" style="width: 100%;"><i class="fas fa-forward"></i> PLAY NEXT LEVEL</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Engine Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/game.js"></script>
+
+  <script>
+    let game;
+
+    window.addEventListener('load', () => {
+      game = new GameEngine('gameCanvas');
+      if (game) game.loop();
+
+      updateNavHeader();
+      buildLevelSelectGrid();
+
+      // Big Start Game Button
+      const startBtn = document.getElementById('startGameBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          const unlocked = GameStorage.getUnlockedLevel();
+          game.startLevel(unlocked);
+        });
+      }
+
+      // Level Select Modal Controls
+      const openModal = () => {
+        buildLevelSelectGrid();
+        document.getElementById('levelSelectModal').classList.add('active');
+      };
+      
+      const lvlBtn = document.getElementById('levelSelectBtn');
+      const quickBtn = document.getElementById('quickLevelBtn');
+      if (lvlBtn) lvlBtn.addEventListener('click', openModal);
+      if (quickBtn) quickBtn.addEventListener('click', openModal);
+
+      const closeBtn = document.getElementById('closeLevelModalBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          document.getElementById('levelSelectModal').classList.remove('active');
+        });
+      }
+
+      // Sound Toggle Button
+      const soundBtn = document.getElementById('soundToggleBtn');
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          const enabled = GameStorage.toggleSound();
+          const icon = soundBtn.querySelector('i');
+          if (icon) icon.className = enabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+        });
+      }
+
+      // Next Level Button
+      const nextBtn = document.getElementById('nextLevelBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          document.getElementById('victoryModal').classList.remove('active');
+          const nextLvl = Math.min(35, game.currentLevel + 1);
+          updateNavHeader();
+          game.startLevel(nextLvl);
+        });
+      }
+
+      // Bind Mobile D-Pad Buttons
+      bindDpad();
+    });
+
+    function bindDpad() {
+      const bindBtn = (id, key) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        
+        const start = (e) => {
+          e.preventDefault();
+          if (game.state === 'MENU') game.startLevel(GameStorage.getUnlockedLevel());
+          game.keys[key] = true;
+        };
+        const end = (e) => {
+          e.preventDefault();
+          game.keys[key] = false;
+        };
+
+        btn.addEventListener('mousedown', start);
+        btn.addEventListener('mouseup', end);
+        btn.addEventListener('touchstart', start);
+        btn.addEventListener('touchend', end);
+      };
+
+      bindBtn('btnUp', 'ArrowUp');
+      bindBtn('btnDown', 'ArrowDown');
+      bindBtn('btnLeft', 'ArrowLeft');
+      bindBtn('btnRight', 'ArrowRight');
+    }
+
+    function updateNavHeader() {
+      const hs = document.getElementById('navHighScore');
+      const c = document.getElementById('navCoins');
+      if (hs) hs.innerText = GameStorage.getHighScore();
+      if (c) c.innerText = GameStorage.getTotalCoins();
+    }
+
+    function buildLevelSelectGrid() {
+      const container = document.getElementById('levelGridContainer');
+      if (!container) return;
+
+      const unlocked = GameStorage.getUnlockedLevel();
+      let html = '';
+
+      for (let i = 1; i <= 35; i++) {
+        const isUnlocked = i <= unlocked;
+        const statusClass = isUnlocked ? 'unlocked' : 'locked';
+        const icon = isUnlocked ? `<i class="fas fa-play" style="font-size: 0.6rem;"></i>` : `<i class="fas fa-lock" style="font-size: 0.6rem;"></i>`;
+        const cfg = (typeof LEVELS !== 'undefined') ? LEVELS[i - 1] : null;
+        const rawName = cfg ? cfg.name.replace('CHECKPOINT: ', '').replace('FINAL BOSS: ', '') : '';
+        const badge = cfg && cfg.checkpoint ? (i === 35 ? ' 👑' : ' ⚑') : '';
+        const title = cfg ? `${cfg.name} (${cfg.tier})` : `Level ${i}`;
+
+        html += `
+          <div class="level-card ${statusClass}" title="${title}" onclick="selectLevelFromModal(${i}, ${isUnlocked})">
+            <div>${i}${badge}</div>
+            <div style="margin-top: 4px;">${icon}</div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectLevelFromModal(lvlNum, isUnlocked) {
+      if (!isUnlocked) return;
+      document.getElementById('levelSelectModal').classList.remove('active');
+      game.startLevel(lvlNum);
+    }
+  </script>
+</body>
+</html>
